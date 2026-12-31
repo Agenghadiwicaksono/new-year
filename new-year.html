@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>A New Year note for you</title>
+    <meta name="theme-color" content="#FFD6E8">
+    <meta name="description"
+        content="A pink, sparkly Happy New Year greeting page with a midnight countdown, wishes for 2027, a letter to open, confetti and tap-to-launch fireworks.">
+    <meta name="claude:search"
+        content="A scrollable Happy New Year greeting page with a midnight countdown, wishes for 2027, a letter to open, confetti, and tap-to-launch fireworks on a pink background.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="bloom" viewBox="0 0 100 100">
+            <g fill="currentColor">
+                <ellipse cx="50" cy="27" rx="12.5" ry="21" transform="rotate(0 50 50)" />
+                <ellipse cx="50" cy="27" rx="12.5" ry="21" transform="rotate(45 50 50)" />
+                <ellipse cx="50" cy="27" rx="12.5" ry="21" transform="rotate(90 50 50)" />
+                <ellipse cx="50" cy="27" rx="12.5" ry="21" transform="rotate(135 50 50)" />
+                <ellipse cx="50" cy="27" rx="12.5" ry="21" transform="rotate(180 50 50)" />
+                <ellipse cx="50" cy="27" rx="12.5" ry="21" transform="rotate(225 50 50)" />
+                <ellipse cx="50" cy="27" rx="12.5" ry="21" transform="rotate(270 50 50)" />
+                <ellipse cx="50" cy="27" rx="12.5" ry="21" transform="rotate(315 50 50)" />
+            </g>
+            <g fill="#fff" opacity=".3">
+                <ellipse cx="50" cy="33" rx="7" ry="12" transform="rotate(22.5 50 50)" />
+                <ellipse cx="50" cy="33" rx="7" ry="12" transform="rotate(67.5 50 50)" />
+                <ellipse cx="50" cy="33" rx="7" ry="12" transform="rotate(112.5 50 50)" />
+                <ellipse cx="50" cy="33" rx="7" ry="12" transform="rotate(157.5 50 50)" />
+                <ellipse cx="50" cy="33" rx="7" ry="12" transform="rotate(202.5 50 50)" />
+                <ellipse cx="50" cy="33" rx="7" ry="12" transform="rotate(247.5 50 50)" />
+                <ellipse cx="50" cy="33" rx="7" ry="12" transform="rotate(292.5 50 50)" />
+                <ellipse cx="50" cy="33" rx="7" ry="12" transform="rotate(337.5 50 50)" />
+            </g>
+            <circle cx="50" cy="50" r="10" fill="#FFD166" />
+            <circle cx="50" cy="50" r="4.5" fill="#FFF3C4" />
+        </symbol>
+    </svg>
+    <div class="bg-glow" aria-hidden="true">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="blob blob-c"></span>
+    </div>
+    <div id="sparkles" aria-hidden="true"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="progress" aria-hidden="true"></div>
+
+    <section class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-sub">
+        <div class="gate-card glass">
+            <span class="gate-heart" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+            </span>
+            <p class="gate-eyebrow">A little note for you</p>
+            <h2 class="gate-title" id="gate-title">Who is this for?</h2>
+            <p class="gate-sub" id="gate-sub">Type the full name to open it.</p>
+            <form id="gate-form" novalidate>
+                <label class="sr-only" for="gate-name">Full name</label>
+                <input id="gate-name" name="name" type="text" placeholder="Full name" autocomplete="off"
+                    autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="gate-err">
+                <button id="gate-btn" class="btn gate-btn" type="submit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 1a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V6a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v3h6V6a3 3 0 0 0-3-3Zm0 9.5a2 2 0 0 0-1 3.73V20h2v-3.77a2 2 0 0 0-1-3.73Z" />
+                    </svg>
+                    <span id="gate-btn-label">Unlock</span>
+                </button>
+                <p id="gate-err" class="gate-err" role="alert" hidden></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="loader" id="loader" role="status" aria-live="polite" hidden>
+        <canvas id="loadSky" aria-hidden="true"></canvas>
+        <div class="loader-flowers" id="loader-flowers" aria-hidden="true"></div>
+        <div class="loader-inner">
+            <p class="loader-eyebrow">A little celebration</p>
+            <p class="loader-script">For Khansa</p>
+            <p class="loader-sub">Getting the flowers and fireworks ready…</p>
+            <div class="loader-bar" aria-hidden="true"><span></span></div>
+        </div>
+    </section>
+
+    <main id="app">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-inner">
+            <p class="badge rise" style="--d:.05s">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 0c.7 6.6 4.7 10.6 12 12-7.3 1.4-11.3 5.4-12 12-.7-6.6-4.7-10.6-12-12C7.3 10.6 11.3 6.6 12 0Z" />
+                </svg>
+                A little note for you
+            </p>
+            <h1 id="hero-title" tabindex="-1">
+                <span class="script rise" style="--d:.15s">Happy New Year,</span>
+                <span class="name-row rise" style="--d:.3s">
+                    <span class="name" id="name"></span>
+                    <svg class="name-spark ns-1" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 0c.7 6.6 4.7 10.6 12 12-7.3 1.4-11.3 5.4-12 12-.7-6.6-4.7-10.6-12-12C7.3 10.6 11.3 6.6 12 0Z" />
+                    </svg>
+                    <svg class="name-spark ns-2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 0c.7 6.6 4.7 10.6 12 12-7.3 1.4-11.3 5.4-12 12-.7-6.6-4.7-10.6-12-12C7.3 10.6 11.3 6.6 12 0Z" />
+                    </svg>
+                </span>
+                <svg class="name-flourish rise" style="--d:.5s" viewBox="0 0 240 24" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="flGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="#D08C00" stop-opacity="0" />
+                            <stop offset=".2" stop-color="#B45309" />
+                            <stop offset=".5" stop-color="#BE185D" />
+                            <stop offset=".8" stop-color="#B45309" />
+                            <stop offset="1" stop-color="#D08C00" stop-opacity="0" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M20 12 C 52 4, 88 5, 112 11" fill="none" stroke="url(#flGrad)" stroke-width="2" stroke-linecap="round" />
+                    <path d="M220 12 C 188 4, 152 5, 128 11" fill="none" stroke="url(#flGrad)" stroke-width="2" stroke-linecap="round" />
+                    <path transform="translate(108 0)" d="M12 0c.7 6.6 4.7 10.6 12 12-7.3 1.4-11.3 5.4-12 12-.7-6.6-4.7-10.6-12-12C7.3 10.6 11.3 6.6 12 0Z" fill="#D99A00" />
+                </svg>
+            </h1>
+            <div class="count-wrap rise" style="--d:.45s">
+                <p class="cd-caption" id="cd-caption">Counting down to 2027</p>
+                <div class="units" id="units" role="timer" aria-label="Time until 2027">
+                    <div class="unit glass"><span class="val" id="cd-d">00</span><span class="lab">days</span></div>
+                    <div class="unit glass"><span class="val" id="cd-h">00</span><span class="lab">hrs</span></div>
+                    <div class="unit glass"><span class="val" id="cd-m">00</span><span class="lab">min</span></div>
+                    <div class="unit glass"><span class="val" id="cd-s">00</span><span class="lab">sec</span></div>
+                </div>
+                <p class="cd-msg" id="count-msg" hidden>2027 is here!</p>
+            </div>
+            <p class="hint rise" style="--d:.6s">
+                Scroll down — I made you something small
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 15.8 4.3 8.1l1.4-1.4 6.3 6.3 6.3-6.3 1.4 1.4L12 15.8Z" />
+                </svg>
+            </p>
+            </div>
+        </section>
+
+        <section class="wishes" aria-labelledby="wishes-title">
+            <p class="sec-eyebrow reveal">Little wishes</p>
+            <h2 id="wishes-title" class="reveal reveal-title">My wishes for your 2027</h2>
+            <ul class="wish-grid">
+                <li class="wish wish-1 reveal tilt-l">
+                    <span class="wish-num" aria-hidden="true">01</span>
+                    <span class="wish-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 0c.7 6.6 4.7 10.6 12 12-7.3 1.4-11.3 5.4-12 12-.7-6.6-4.7-10.6-12-12C7.3 10.6 11.3 6.6 12 0Z" />
+                        </svg>
+                    </span>
+                    <p>May every morning give you a new reason to smile.</p>
+                </li>
+                <li class="wish wish-2 reveal pop">
+                    <span class="wish-num" aria-hidden="true">02</span>
+                    <span class="wish-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2.5l2.9 5.87 6.48.95-4.69 4.57 1.11 6.46L12 17.3l-5.8 3.05 1.11-6.46L2.62 9.32l6.48-.95L12 2.5Z" />
+                        </svg>
+                    </span>
+                    <p>May the dreams you quietly keep find their way to you.</p>
+                </li>
+                <li class="wish wish-3 reveal tilt-r">
+                    <span class="wish-num" aria-hidden="true">03</span>
+                    <span class="wish-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </span>
+                    <p>May you always feel loved, especially on the days you need it most.</p>
+                </li>
+                <li class="wish wish-featured reveal pop">
+                    <span class="wish-quote" aria-hidden="true">“</span>
+                    <span class="wish-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </span>
+                    <p>And if you’d let me, I’d love to be one of your reasons to smile.</p>
+                    <svg class="wish-flourish" viewBox="0 0 120 12" aria-hidden="true">
+                        <path d="M8 6 C 30 1, 46 2, 56 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                        <path d="M112 6 C 90 1, 74 2, 64 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                        <path transform="translate(56 1) scale(.5)" d="M12 0c.7 6.6 4.7 10.6 12 12-7.3 1.4-11.3 5.4-12 12-.7-6.6-4.7-10.6-12-12C7.3 10.6 11.3 6.6 12 0Z" fill="currentColor" />
+                    </svg>
+                </li>
+            </ul>
+        </section>
+
+        <section class="letter-sec" aria-labelledby="letter-title">
+            <p class="sec-eyebrow reveal">Just for you</p>
+            <h2 id="letter-title" class="reveal reveal-title">One more thing</h2>
+            <button id="open" class="btn reveal pop" style="--i:1" aria-expanded="false" aria-controls="letter">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 6.5C2 5.12 3.12 4 4.5 4h15C20.88 4 22 5.12 22 6.5v.24l-9.4 5.88a1.1 1.1 0 0 1-1.2 0L2 6.74V6.5Zm0 2.97V17.5C2 18.88 3.12 20 4.5 20h15c1.38 0 2.5-1.12 2.5-2.5V9.47l-8.83 5.52a2.3 2.3 0 0 1-2.34 0L2 9.47Z" />
+                </svg>
+                <span id="open-label">Open my note</span>
+            </button>
+            <div class="letter-slot" id="letter-slot">
+                <div id="letter" hidden>
+                    <span class="seal" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </span>
+                    <p>I’m really glad I know you. You make ordinary days a bit brighter — and you’re healing
+                        a boy who didn’t care if he woke up the next day.</p>
+                    <p>So thank you, for that and for every little thing you do. I hope this year is good to you.
+                        If you feel like it, I’d love to share a little more of it with you.</p>
+                    <p id="from"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="finale" id="finale" aria-labelledby="finale-title">
+            <p class="sec-eyebrow reveal">Before you go</p>
+            <h2 id="finale-title" class="reveal reveal-title">Make a wish</h2>
+            <p class="finale-sub reveal" style="--i:1">Tap anywhere in the night sky — or light one below.</p>
+            <button id="boom" class="btn btn-gold reveal pop" style="--i:2" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 0c.7 6.6 4.7 10.6 12 12-7.3 1.4-11.3 5.4-12 12-.7-6.6-4.7-10.6-12-12C7.3 10.6 11.3 6.6 12 0Z" />
+                </svg>
+                Light a firework
+            </button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
